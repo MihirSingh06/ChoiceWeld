@@ -1564,3 +1564,23 @@
     right: 18px;
   }
 }
+
+@media (max-width: 640px) {
+  .about-heading h2,
+  .services-header h2,
+  .work-header h2,
+  .gallery-header h2,
+  .project-copy h2,
+  .contact-heading h2 {
+    line-height: 1.08;
+  }
+
+  .about-heading h2 span,
+  .services-header h2 span,
+  .work-header h2 span,
+  .gallery-header h2 span,
+  .project-copy h2 span,
+  .contact-heading h2 span {
+    margin-top: 8px;
+  }
+}
