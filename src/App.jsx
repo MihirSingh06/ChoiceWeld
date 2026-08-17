@@ -427,7 +427,7 @@ useEffect(() => {
 
       <article className="work-item">
         <img
-          src="public/images/more than conven.JPG"
+          src="/images/more than conven.JPG"
           alt="Choice Weld custom metalwork project"
         />
         <div className="work-overlay">
