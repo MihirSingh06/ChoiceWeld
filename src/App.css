@@ -1631,4 +1631,31 @@
     font-size: 0.78rem;
     letter-spacing: 0.16em;
   }
+
+  /* Team image — mobile */
+@media (max-width: 640px) {
+  .team-feature {
+    min-height: auto;
+  }
+
+  .team-feature img {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .team-feature-copy {
+    left: 24px;
+    right: 24px;
+    bottom: 28px;
+  }
+
+  .team-feature-copy h3 {
+    font-size: clamp(2.3rem, 10vw, 3.4rem);
+    line-height: 1.02;
+  }
+}
+
 }
