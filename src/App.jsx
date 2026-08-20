@@ -230,7 +230,7 @@ useEffect(() => {
 
   <div className="team-feature">
     <img
-      src="/images/ChatGPT Image Aug 17, 2026, 12_43_59 PM.png"
+      src="/images/ChatGPT Image Aug 20, 2026, 02_38_38 PM.png"
       alt="Choice Weld team"
     />
 
