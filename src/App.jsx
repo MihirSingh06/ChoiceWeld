@@ -51,6 +51,66 @@ useEffect(() => {
 
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const [formStatus, setFormStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleProjectSubmit = async (event) => {
+  event.preventDefault();
+
+
+  setIsSubmitting(true);
+  setFormStatus("");
+
+  const formData = new FormData(event.target);
+
+  formData.append(
+    "access_key",
+    import.meta.env.VITE_WEB3FORMS_KEY
+  );
+
+  formData.append(
+    "subject",
+    "New Choice Weld Project Enquiry"
+  );
+
+  const object = Object.fromEntries(formData);
+  const json = JSON.stringify(object);
+
+  try {
+    const response = await fetch(
+      "https://api.web3forms.com/submit",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: json,
+      }
+    );
+
+    const result = await response.json();
+
+    if (result.success) {
+      setFormStatus(
+        "Thank you. Your project details have been received. The Choice Weld team will get back to you."
+      );
+
+      event.target.reset();
+    } else {
+      setFormStatus(
+        "Something went wrong. Please try again or contact Choice Weld directly."
+      );
+    }
+  } catch (error) {
+    setFormStatus(
+      "Something went wrong. Please try again or contact Choice Weld directly."
+    );
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
   const [whatsappOpen, setWhatsappOpen] = useState(false);
 
   const scrollToSection = (id) => {
@@ -549,34 +609,36 @@ useEffect(() => {
       </div>
     </div>
 
-    <form className="project-form">
+    <form className="project-form"
+     onSubmit={handleProjectSubmit}
+     >
       <div className="form-row">
         <div className="form-field">
           <label htmlFor="name">Name</label>
-          <input id="name" type="text" placeholder="Your name" />
+          <input id="name" type="text" name="name" placeholder="Your name" required />
         </div>
 
         <div className="form-field">
           <label htmlFor="phone">Phone / WhatsApp</label>
-          <input id="phone" type="tel" placeholder="Your number" />
+          <input id="phone" type="tel"  name="phone" placeholder="Your number" required />
         </div>
       </div>
 
       <div className="form-row">
         <div className="form-field">
           <label htmlFor="email">Email</label>
-          <input id="email" type="email" placeholder="Optional" />
+          <input id="email" type="email" name="email" placeholder="Optional" />
         </div>
 
         <div className="form-field">
           <label htmlFor="location">Location</label>
-          <input id="location" type="text" placeholder="Area / suburb" />
+          <input id="location" type="text"  name="location" placeholder="Area / suburb" />
         </div>
       </div>
 
       <div className="form-field">
         <label htmlFor="service">Type of Work</label>
-        <select id="service" defaultValue="">
+        <select id="service"  name="service" defaultValue="">
           <option value="" disabled>
             Select a service
           </option>
@@ -594,7 +656,9 @@ useEffect(() => {
         <label htmlFor="description">Describe the Job</label>
         <textarea
           id="description"
+          name="description"
           rows="6"
+          required
           placeholder="Tell us what you need done, approximate measurements, materials if known, and any other important details."
         />
       </div>
@@ -607,10 +671,22 @@ useEffect(() => {
         </span>
       </div>
 
-      <button type="submit" className="project-submit">
-        Submit Job Details
-        <ArrowRight size={18} />
-      </button>
+<button
+  type="submit"
+  className="project-submit"
+  disabled={isSubmitting}
+>
+  {isSubmitting ? "Sending..." : "Submit Job Details"}
+
+  {!isSubmitting && <ArrowRight size={18} />}
+</button>
+
+{formStatus && (
+  <p className="form-status">
+    {formStatus}
+  </p>
+)}
+
     </form>
   </div>
 </section>

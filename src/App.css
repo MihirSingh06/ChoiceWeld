@@ -1658,4 +1658,17 @@
   }
 }
 
+.form-status {
+  margin: 20px 0 0;
+  color: #b8b3aa;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.project-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 }
